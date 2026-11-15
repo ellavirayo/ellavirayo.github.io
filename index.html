@@ -20,8 +20,8 @@
     </head>
     <body class="d-flex flex-column h-100" data-bs-spy="scroll" data-bs-target=".side-nav" data-bs-offset="50">
         <nav class="side-nav d-none d-lg-block shadow">
-            <div class="d-flex flex-column justify-content-center h-100 p-3">
-                <ul class="nav flex-column text-center gap-3">
+            <div class="d-flex justify-content-center align-items-center">
+                <ul class="nav justify-content-center text-center gap-1">
                     <li class="nav-item">
                         <a class="nav-link" href="#top">Home</a>
                     </li>
@@ -30,6 +30,9 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact-drawer">Blog</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#contact-drawer">Connect</a>
@@ -57,10 +60,7 @@
                                         <h1 class="display-3 fw-bolder mb-2">
                                             <span class="text-primary d-inline">Ella Joyce Virayo</span>
                                         </h1>
-                                        <div class="badge bg-gradient-primary-to-secondary text-white mb-4">
-                                            <div class="text-uppercase">Geologist &middot; GIS Specialist</div>
-                                        </div>
-                                        <p class="fs-4 text-muted mb-3">Feel free to browse through my mapping projects and affiliations!</p>
+                                        <p class="fs-4 text-muted mb-3">Geologist | Copernicus Digital Earth Scholar</p>
                                     </div>
                                 </div>
                             </div>
@@ -104,8 +104,8 @@
                                             <img class="card-img-top" src="assets/maps/lightning_dens.gif" alt="Maps Category" style="height: 200px; object-fit: cover;">
                                             <div class="card-body text-center p-4">
                                                 <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-map"></i></div>
-                                                <h3 class="h5 fw-bolder">Maps and Spatial Analyses</h3>
-                                                <p class="card-text small text-muted">Modeling, analysis, and visualization of spatial data using GIS and Python</p>
+                                                <h3 class="h5 fw-bolder">Geospatial Projects</h3>
+                                                <p class="card-text small text-muted">My outputs from the EM CDE program and some projects from work and undergrad!</p>
                                             </div>
                                         </div>
                                     </a>
@@ -160,6 +160,10 @@
                                     <div class="dashed-box bg-white">
                                         <h3 class="column-title fw-bold">Academic</h3>
                                         <div class="mb-4">
+                                            <h5 class="fw-bolder mb-1" style="color: #363636;">Copernicus Master in Digital Earth</h5> 
+                                            <div class="small fw-bold mb-2" style="color: #64a5b1;">University of Salzburg, Palacky University Olomouc</div>
+                                            <div class="small fw-bold mb-0" style="color: #4d4d4d;">Joint Master's Degree in Geoinformatics and Geovisualization</div>
+                                            <p class="text-muted small"> Erasmus Mundus Scholar</p>
                                             <h5 class="fw-bolder mb-1" style="color: #363636;">Bachelor of Science in Geology</h5> 
                                             <div class="small fw-bold fst-italic mb-0" style="color: #4d4d4d;">cum laude</div>
                                             <div class="small fw-bold mb-2" style="color: #64a5b1;">University of the Philippines Diliman</div>
@@ -308,10 +312,18 @@
             const lightbox = GLightbox({ selector: '.glightbox' });
 
             var map = L.map('map').setView([12.8797, 121.7740], 6);
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; OpenStreetMap &copy; CARTO',
-                subdomains: 'abcd',
-                maxZoom: 20
+
+            // Light gray base
+            L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+                maxZoom: 16
+            }).addTo(map);
+
+            // Light gray reference (labels), on top of the base
+            L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+                attribution: '',
+                maxZoom: 16,
+                pane: 'overlayPane'
             }).addTo(map);
 
             L.marker([9.158642, 123.493384]).addTo(map).bindPopup("<b>Fieldwork, 2025</b><br>Assessed San Juan, Siquijor for the Karst Subsidence Hazards Program of the MGB.");
@@ -337,14 +349,21 @@
                     <div class="col-md-5 mb-4">
                         <p class="text-muted small mb-2">EMAIL ADDRESS</p>
                         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ella.virayo@gmail.com" class="text-decoration-none fw-bold" style="color: #64a5b1;">ella.virayo@gmail.com</a>
-                        
+
                         <p class="text-muted small mt-4 mb-2">SOCIALS</p>
                         <div class="d-flex gap-3">
                             <a href="https://www.linkedin.com/in/ellavirayo/" class="fs-4" style="color: #7d658d;"><i class="bi bi-linkedin"></i></a>
                             <a href="https://github.com/ellavirayo" class="fs-4" style="color: #7d658d;"><i class="bi bi-github"></i></a>
                         </div>
+                    </div>
                 </div>
             </div>
+        </div>
+
+        <div class="institution-logos">
+            <img src="assets/PLUS_white.png" alt="PLUS">
+            <img src="assets/CDE_white.png" alt="CDE">
+            <img src="assets/EU_white.png" alt="EU">
         </div>
     </body>
 </html>
