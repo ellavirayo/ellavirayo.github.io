@@ -22,19 +22,44 @@ window.addEventListener('load', function() {
 document.addEventListener('DOMContentLoaded', function() {
     const contactDrawer = document.getElementById('contact-drawer');
     const closeBtn = document.getElementById('close-drawer');
-    const connectLink = document.querySelector('a[href="#contact-drawer"]'); // Target the link
+    const connectLinks = document.querySelectorAll('a[href="#contact-drawer"]');
 
-    if (connectLink) {
-        // Prevent going to a new page and show the drawer instead
-        connectLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            contactDrawer.classList.add('active');
+    if (contactDrawer instanceof HTMLDialogElement) {
+        connectLinks.forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (!contactDrawer.open) {
+                    contactDrawer.showModal();
+                }
+            });
         });
+
+        if (window.location.hash === '#contact-drawer') {
+            contactDrawer.showModal();
+        }
     }
 
-    if (closeBtn) {
+    if (closeBtn && contactDrawer instanceof HTMLDialogElement) {
         closeBtn.addEventListener('click', function() {
-            contactDrawer.classList.remove('active');
+            contactDrawer.close();
+        });
+
+        contactDrawer.addEventListener('cancel', function(event) {
+            event.preventDefault();
+            contactDrawer.close();
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && contactDrawer.open) {
+                event.preventDefault();
+                contactDrawer.close();
+            }
+        });
+
+        contactDrawer.addEventListener('click', function(event) {
+            if (event.target === contactDrawer) {
+                contactDrawer.close();
+            }
         });
     }
 });

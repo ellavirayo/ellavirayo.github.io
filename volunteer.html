@@ -6,7 +6,7 @@
     <meta name="description" content="Ella's Portfolio - Geologist & GIS Specialist" />
     <meta name="author" content="Ella Joyce Virayo" />
     <title>Ella's Portfolio</title>
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="assets/miffy_ears.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
@@ -33,16 +33,16 @@
                         <a class="nav-link" href="index.html#top">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html#portfolio">Portfolio</a>
+                        <a class="nav-link active" href="portfolio.html" aria-current="page">Portfolio</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html#experience">Experience</a>
+                        <a class="nav-link" href="experience.html">Experience</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html#contact-drawer">Blog</a>
+                        <a class="nav-link" href="blog.html">Blog</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html#contact-drawer">Connect</a>
+                        <a class="nav-link" href="#contact-drawer">Connect</a>
                     </li>
                 </ul>
             </div>
@@ -51,7 +51,7 @@
         <div class="container px-5">
             <div class="main-wrapper bg-light" data-aos="fade-up">
                 <div class="p-4 pb-0">
-                    <a class="btn btn-outline-dark btn-sm fw-bold shadow-sm" href="index.html#portfolio">
+                    <a class="btn btn-outline-dark btn-sm fw-bold shadow-sm" href="portfolio.html">
                         <i class="bi bi-arrow-left me-2"></i>Back to Portfolio
                     </a>
                 </div>
@@ -307,6 +307,11 @@
             <div class="row align-items-center justify-content-between flex-column flex-sm-row">
                 <div class="col-auto"><div class="small m-0 text-white fw-light"> &copy; 2026 Ella Joyce Virayo </div></div>
             </div>
+        <div class="institution-logos">
+            <img src="assets/PLUS_white.png" alt="PLUS">
+            <img src="assets/CDE_white.png" alt="CDE">
+            <img src="assets/EU_white.png" alt="EU">
+        </div>
         </div>
     </footer>
 
@@ -320,29 +325,31 @@
             const lightbox = GLightbox({ selector: '.glightbox' });
     </script>
 
-        <div id="contact-drawer" class="contact-drawer">
-            <div class="drawer-header d-flex justify-content-between align-items-center px-4 py-3">
-                <h5 class="mb-0 fw-bold">Let's Connect!</h5>
-                <button type="button" class="btn-close" id="close-drawer" aria-label="Close"></button>
-            </div>
-            <div class="drawer-body p-4">
-                <div class="row">
-                    <div class="col-md-5 mb-4">
-                        <p class="text-muted small mb-2">EMAIL ADDRESS</p>
-                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ella.virayo@gmail.com" class="text-decoration-none fw-bold" style="color: #64a5b1;">ella.virayo@gmail.com</a>
-                        
-                        <p class="text-muted small mt-4 mb-2">SOCIALS</p>
-                        <div class="d-flex gap-3">
-                            <a href="https://www.linkedin.com/in/ellavirayo/" class="fs-4" style="color: #7d658d;"><i class="bi bi-linkedin"></i></a>
-                            <a href="https://github.com/ellavirayo" class="fs-4" style="color: #7d658d;"><i class="bi bi-github"></i></a>
-                        </div>
+        <dialog id="contact-drawer" class="contact-popup" aria-labelledby="contact-popup-title">
+            <div class="contact-popup-header">
+                <div>
+                    <p class="contact-popup-eyebrow">Get in touch</p>
+                    <h2 id="contact-popup-title">Let's connect!</h2>
                 </div>
+                <button type="button" class="btn-close" id="close-drawer" aria-label="Close contact popup"></button>
             </div>
-        </div>
-        <div class="institution-logos">
-            <img src="assets/PLUS_white.png" alt="PLUS">
-            <img src="assets/CDE_white.png" alt="CDE">
-            <img src="assets/EU_white.png" alt="EU">
-        </div>
+            <p class="contact-popup-message">Have a project or just want to say hello? I'd love to hear from you.</p>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ella.virayo@gmail.com" class="contact-email">
+                <i class="bi bi-envelope"></i>
+                <span><small>Email me</small>ella.virayo@gmail.com</span>
+                <i class="bi bi-arrow-up-right"></i>
+            </a>
+            <p class="contact-popup-eyebrow contact-socials-label">Find me online</p>
+            <div class="contact-socials">
+                <a href="https://www.linkedin.com/in/ellavirayo/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/ellavirayo" aria-label="GitHub"><i class="bi bi-github"></i> GitHub</a>
+            </div>
+        </dialog>
+
+        <a href="#contact-drawer" class="contact-fab">
+            <i class="bi bi-envelope"></i>
+            Contact me
+        </a>
+
 </body>
 </html>
