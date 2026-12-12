@@ -1,3 +1,11 @@
+if (document.body.classList.contains('home-page')) {
+    window.addEventListener('pageshow', function() {
+        if (!window.location.hash || window.location.hash === '#top') {
+            window.scrollTo(0, 0);
+        }
+    });
+}
+
 window.addEventListener('load', function() {
     const loader = document.getElementById('gallery-loader');
     const gallery = document.getElementById('actual-gallery');
