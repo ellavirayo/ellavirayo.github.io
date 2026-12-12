@@ -12200,6 +12200,18 @@ section[id] {
 }
 
 /* ------------------------------- MAP GALLERY  ------------------------------- */
+.sdg7-project-thumbnail {
+    height: 200px;
+    object-fit: contain;
+    background-color: #343a40;
+}
+
+@media (min-width: 1200px) {
+    .sdg7-project-thumbnail {
+        height: auto;
+    }
+}
+
 .cde-project-article {
     max-width: 760px;
     margin: 0 auto;
