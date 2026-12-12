@@ -62,6 +62,25 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+
+    const sectionButtons = document.querySelectorAll('[data-section-target]');
+    const sectionPanels = document.querySelectorAll('[data-section-panel]');
+
+    sectionButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            const target = button.getAttribute('data-section-target');
+
+            sectionButtons.forEach(function(tab) {
+                const isActive = tab === button;
+                tab.classList.toggle('active', isActive);
+                tab.setAttribute('aria-pressed', String(isActive));
+            });
+
+            sectionPanels.forEach(function(panel) {
+                panel.hidden = panel.id !== target;
+            });
+        });
+    });
 });
 
 
